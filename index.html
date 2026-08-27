@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habiba &amp; Simohamed — 06 Septembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marrakech-red:#a8452d;
+    --terracotta:#c97b54;
+    --zellige:#1e6f5c;
+    --gold:#c9a15a;
+    --gold-deep:#8a723f;
+    --cream:#f6ecdd;
+    --ink:#2b1e16;
+    --star: polygon(50% 0%, 59.18% 27.83%, 85.36% 14.64%, 72.17% 40.82%, 100% 50%, 72.17% 59.18%, 85.36% 85.36%, 59.18% 72.17%, 50% 100%, 40.82% 72.17%, 14.64% 85.36%, 27.83% 59.18%, 0% 50%, 27.83% 40.82%, 14.64% 14.64%, 40.82% 27.83%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(168,69,45,0.06) 1px, transparent 0) 0 0/24px 24px,
+      var(--cream);
+    color:var(--ink);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+  a{color:inherit;text-decoration:none;}
+
+  .star{
+    display:block;
+    background:var(--gold);
+    clip-path:var(--star);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:6vh 5vw;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,161,90,0.25), transparent 60%),
+      var(--ink);
+  }
+  .hero-frame{
+    position:relative;
+    width:min(440px, 82vw);
+    aspect-ratio:440/600;
+    padding:9px;
+    background:linear-gradient(150deg, var(--gold), var(--gold-deep) 55%, var(--gold));
+    clip-path:url(#archClip);
+    box-shadow:0 30px 80px rgba(0,0,0,0.45);
+  }
+  .hero-frame .arch{
+    position:absolute; inset:9px;
+    clip-path:url(#archClip);
+    overflow:hidden;
+  }
+  .hero-intro{
+    position:absolute; inset:0; z-index:4;
+    overflow:hidden;
+    background:var(--ink);
+    opacity:1;
+    transition:opacity .8s ease;
+  }
+  .hero-intro img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .hero-intro.hidden{
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .hero-video{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    background:linear-gradient(160deg, var(--terracotta), var(--marrakech-red) 55%, var(--ink));
+  }
+  /* Fond de secours animé si la vidéo externe ne peut pas se charger */
+  .hero-frame.video-failed .hero-video{ display:none; }
+  .hero-frame.video-failed .arch{
+    background:
+      radial-gradient(circle at 25% 20%, rgba(201,161,90,0.35), transparent 55%),
+      radial-gradient(circle at 80% 75%, rgba(201,161,90,0.25), transparent 50%),
+      linear-gradient(155deg, var(--terracotta) 0%, var(--marrakech-red) 55%, var(--ink) 100%);
+    background-size:220% 220%;
+    animation:emberGlow 12s ease-in-out infinite;
+  }
+  @keyframes emberGlow{
+    0%,100%{background-position:0% 30%;}
+    50%{background-position:100% 70%;}
+  }
+  .hero-video-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,10,5,0.15) 0%, rgba(20,10,5,0.25) 55%, rgba(15,8,4,0.75) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    display:flex; flex-direction:column; align-items:center;
+    justify-content:flex-end;
+    height:100%;
+    text-align:center;
+    color:#fff;
+    padding-bottom:9%;
+  }
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.68rem;
+    color:var(--gold);
+    margin-bottom:1.1rem;
+  }
+  .hero-names{
+    font-size:clamp(2.4rem, 8vw, 3.8rem);
+    font-weight:500;
+    line-height:1.05;
+  }
+  .hero-names .amp{
+    display:block;
+    font-style:italic;
+    color:var(--gold);
+    font-size:0.55em;
+    margin:0.1em 0;
+  }
+  .hero-date{
+    margin-top:1.1rem;
+    font-size:1rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:#f1e3cf;
+  }
+  .hero-flourish{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin-top:0.65rem;
+  }
+  .hero-flourish span{width:26px; height:1px; background:rgba(255,255,255,0.4);}
+  .hero-flourish .star{width:6px;height:6px;}
+  .hero-place{
+    margin-top:0.5rem;
+    font-size:0.82rem;
+    color:rgba(255,255,255,0.75);
+    letter-spacing:0.1em;
+  }
+
+  .music-toggle{
+    position:absolute; top:24px; right:24px; z-index:3;
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.4);
+    background:rgba(0,0,0,0.25);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    backdrop-filter:blur(4px);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .music-toggle:hover{background:rgba(255,255,255,0.15); border-color:var(--gold);}
+  .music-toggle svg{width:18px;height:18px;fill:currentColor;}
+
+  .scroll-cue{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    z-index:2; color:rgba(255,255,255,0.6);
+    font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  .scroll-cue span{
+    width:1px; height:26px; background:rgba(255,255,255,0.5);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.2;}50%{opacity:1;}}
+
+  /* ---------- divider (étoile zellige à 8 branches) ---------- */
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    padding:2.2rem 0;
+  }
+  .divider::before,.divider::after{
+    content:''; flex:1; max-width:220px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+  }
+  .divider::after{background:linear-gradient(90deg, var(--gold), transparent);}
+  .divider .star{width:15px; height:15px; flex:none; opacity:0.9;}
+
+  /* ---------- section shell ---------- */
+  section{padding:6.5rem 6vw;}
+  .section-inner{max-width:1000px;margin:0 auto;}
+  .section-label{
+    font-size:0.68rem; letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--zellige); text-align:center; margin-bottom:0.8rem;
+  }
+  .section-title{
+    font-size:clamp(2rem,4vw,2.7rem);
+    text-align:center; font-weight:500; margin-bottom:2.4rem;
+    color:var(--marrakech-red);
+  }
+
+  /* ---------- histoire ---------- */
+  .story{
+    display:grid; grid-template-columns:220px 1fr; gap:3.5rem; align-items:center;
+  }
+  .monogram{
+    width:180px; height:180px; margin:0 auto;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .monogram::before{
+    content:'';
+    position:absolute; inset:12px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+  }
+  .monogram .star{
+    position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    width:16px; height:16px;
+  }
+  .monogram span{
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:2.6rem; color:var(--marrakech-red);
+  }
+  .story p{
+    font-size:1.05rem; line-height:1.9; color:#4a382c;
+  }
+  .story p + p{margin-top:1rem;}
+
+  /* ---------- details cards ---------- */
+  .details-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
+  }
+  .detail-card{
+    position:relative; overflow:hidden;
+    background:#fff; border:1px solid rgba(168,69,45,0.15);
+    padding:2.4rem 1.6rem; text-align:center; border-radius:4px;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .detail-card::before{
+    content:''; position:absolute; top:0; left:50%;
+    width:56%; height:3px; background:var(--gold);
+    transform:translateX(-50%) scaleX(0); transform-origin:center;
+    transition:transform .35s ease;
+  }
+  .detail-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 44px rgba(168,69,45,0.16);
+    border-color:rgba(201,161,90,0.5);
+  }
+  .detail-card:hover::before{transform:translateX(-50%) scaleX(1);}
+  .detail-icon{
+    width:54px; height:54px; margin:0 auto 1.1rem;
+    border-radius:50%;
+    background:var(--cream);
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .35s ease;
+  }
+  .detail-card:hover .detail-icon{background:var(--gold);}
+  .detail-card:hover .detail-icon svg{stroke:#fff;}
+  .detail-icon svg{width:24px;height:24px;stroke:var(--marrakech-red);fill:none;stroke-width:1.4; transition:stroke .35s ease;}
+  .detail-card h3{font-size:1.25rem; font-weight:500; margin-bottom:0.4rem; color:var(--marrakech-red);}
+  .detail-card p{font-size:0.92rem; color:#5c493c; line-height:1.6;}
+
+  /* ---------- countdown ---------- */
+  .countdown-label{
+    text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:1.3rem; color:var(--marrakech-red); margin-top:3.2rem; margin-bottom:-0.4rem;
+  }
+  .countdown{
+    display:flex; justify-content:center; align-items:center; gap:0.7rem; margin-top:1.6rem;
+    flex-wrap:wrap;
+  }
+  .countdown .unit{
+    text-align:center;
+    background:#fff; border:1px solid rgba(201,161,90,0.45);
+    padding:1rem 1.35rem; min-width:78px; border-radius:2px;
+    box-shadow:0 10px 26px rgba(43,30,22,0.06);
+  }
+  .countdown .sep{
+    font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-style:italic;
+    color:var(--gold); align-self:flex-start; margin-top:0.6rem;
+  }
+  .countdown .num{
+    font-family:'Cormorant Garamond',serif; font-weight:600;
+    font-size:2.4rem; color:var(--marrakech-red); line-height:1;
+  }
+  .countdown .lbl{
+    font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--zellige); margin-top:0.5rem;
+  }
+
+  /* ---------- map ---------- */
+  .venue-address{
+    text-align:center; font-size:0.92rem; color:#5c493c;
+    margin-top:-1.2rem; margin-bottom:2rem; letter-spacing:0.02em;
+  }
+  .map-link{
+    display:block; text-align:center; margin-top:1.1rem;
+    font-size:0.8rem; letter-spacing:0.1em; color:var(--marrakech-red);
+    border-bottom:1px solid transparent; transition:border-color .3s ease;
+  }
+  .map-link:hover{border-color:var(--marrakech-red);}
+  .map-wrap{
+    position:relative;
+    border:1px solid var(--gold);
+    padding:14px;
+    background:#fff;
+  }
+  .map-wrap .corner{
+    position:absolute; width:12px; height:12px;
+  }
+  .map-wrap .corner.tl{top:6px; left:6px;}
+  .map-wrap .corner.tr{top:6px; right:6px;}
+  .map-wrap .corner.bl{bottom:6px; left:6px;}
+  .map-wrap .corner.br{bottom:6px; right:6px;}
+  .map-frame{
+    position:relative; width:100%; padding-bottom:56%;
+    overflow:hidden;
+  }
+  .map-frame iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:0; filter:saturate(0.85);
+  }
+
+  /* ---------- rsvp ---------- */
+  .rsvp{
+    background:var(--ink); color:#f4ead9;
+    text-align:center;
+  }
+  .rsvp .section-title{color:var(--gold);}
+  .rsvp p{max-width:520px; margin:0 auto 2rem; line-height:1.8; color:rgba(244,234,217,0.8);}
+  .rsvp-btn{
+    display:inline-block; padding:0.95rem 2.6rem;
+    border:1px solid var(--gold); color:var(--gold);
+    letter-spacing:0.2em; text-transform:uppercase; font-size:0.75rem;
+    transition:all .35s ease;
+  }
+  .rsvp-btn:hover{background:var(--gold); color:var(--ink); letter-spacing:0.3em;}
+
+  footer{
+    text-align:center; padding:3rem 1rem 2.4rem; background:var(--ink); color:rgba(244,234,217,0.5);
+  }
+  footer .fmono{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.6rem; color:var(--gold); margin-bottom:0.6rem;}
+  footer .foot-flourish{display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:0.8rem;}
+  footer .foot-flourish span{width:22px; height:1px; background:rgba(244,234,217,0.25);}
+  footer .foot-flourish .star{width:6px; height:6px; opacity:0.7;}
+  footer .fdate{font-size:0.7rem; letter-spacing:0.3em;}
+
+  @media (max-width:760px){
+    .story{grid-template-columns:1fr; text-align:center;}
+    .monogram{margin-bottom:0.5rem;}
+    .details-grid{grid-template-columns:1fr;}
+    section{padding:4.5rem 6vw;}
+    .countdown{gap:0.4rem;}
+    .countdown .unit{min-width:64px; padding:0.8rem 0.7rem;}
+    .countdown .num{font-size:1.9rem;}
+    .countdown .sep{font-size:1.4rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important;}
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1 !important; transform:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Forme d'arche (porte de riad) réutilisée pour le cadre vidéo — clip-path en objectBoundingBox
+     pour qu'elle s'adapte parfaitement à toutes les tailles d'écran. -->
+<svg width="0" height="0" style="position:absolute">
+  <clipPath id="archClip" clipPathUnits="objectBoundingBox">
+    <path d="M0,1 L0,0.3833 C0,0.1 0.25,0 0.5,0 C0.75,0 1,0.1 1,0.3833 L1,1 Z"/>
+  </clipPath>
+</svg>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <button class="music-toggle" id="musicBtn" aria-label="Activer la musique">
+    <svg id="iconOn" viewBox="0 0 24 24" style="display:none;"><path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-6z"/></svg>
+    <svg id="iconOff" viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3z"/><line x1="16" y1="9" x2="21" y2="15" stroke="currentColor" stroke-width="1.6"/><line x1="21" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+
+  <div class="hero-frame" id="heroFrame">
+    <div class="arch">
+      <!-- Vidéo d'ambiance : salle de fête façon palais marocain (lustres, dorures).
+           Remplacez le src par votre propre vidéo si vous en avez une. -->
+      <div class="hero-intro" id="heroIntro" aria-hidden="true">
+        <!--
+          IMAGE D'INTRODUCTION (affichée pendant 5 secondes)
+          👉 Remplace uniquement le lien dans src="..." par l'URL de ton image.
+          Exemple : src="https://ton-site.com/mon-image.jpg"
+          Ou avec une image locale : src="intro.jpg"
+        -->
+        <img
+          src="hero.png"
+          alt="Photo d'introduction"
+        >
+      </div>
+      <video class="hero-video" autoplay muted loop playsinline aria-hidden="true"
+        poster=""
+        id="heroVideo">
+        <source src="wedding.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow">Vous êtes cordialement invités</div>
+        <h1 class="hero-names">Simohamed<span class="amp">&amp;</span>Habiba</h1>
+        <div class="hero-date">06 Septembre 2026</div>
+        <div class="hero-flourish"><span></span><i class="star"></i><span></span></div>
+        <div class="hero-place">Marrakech, Maroc</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span></span>Découvrir</div>
+</div>
+
+<!--
+  MUSIQUE : ajoutez ici votre fichier audio.
+  Suggestion libre de droits dans l'esprit oriental/oud, à télécharger puis déposer
+  dans le même dossier que cette page : "DancingShadows" (djovan, Pixabay)
+  
+  Une fois téléchargée, remplacez "votre-musique.mp3" ci-dessous par le nom du fichier.
+-->
+<audio id="bgMusic" loop preload="none">
+  <source src="DancingShadows.mp4" type="audio/mp4">
+</audio>
+
+<div class="divider"><i class="star"></i></div>
+
+<!-- ================= NOTRE HISTOIRE ================= -->
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">Notre histoire</div>
+    <h2 class="section-title reveal">Un jour, deux vies, un chemin</h2>
+    <div class="story reveal">
+      <div class="monogram"><i class="star"></i><span>H &amp; M</span></div>
+      <div>
+        <!-- Personnalisez librement ce texte avec votre propre histoire -->
+        <p>Ce qui a commencé par une rencontre s'est transformé, au fil du temps, en une promesse. Aujourd'hui, Simohamed et Habiba s'apprêtent à unir leurs chemins, entourés de ceux qu'ils aiment.</p>
+        <p>C'est à Marrakech, ville aux mille couleurs, qu'ils ont choisi de célébrer ce nouveau chapitre — et c'est avec une immense joie qu'ils vous invitent à le partager avec eux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><i class="star"></i></div>
+
+<!-- ================= DÉTAILS ================= -->
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">Le grand jour</div>
+    <h2 class="section-title reveal">Détails de la cérémonie</h2>
+    <div class="details-grid reveal">
+      <div class="detail-card">
+        <div class="detail-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg></div>
+        <h3>Date</h3>
+        <p>Dimanche<br>06 Septembre 2026</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
+        <h3>Heure</h3>
+        <p> A partir de 20h <br><em>Ksar El Bahja</em></p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Lieu</h3>
+        <!-- Remplacez par le nom et l'adresse exacts de votre salle de fête -->
+        <p>Nom du lieu<br><em>Ksar El Bahja</em>, Marrakech</p>
+      </div>
+    </div>
+
+    <div class="countdown-label reveal">Jusqu'au grand oui</div>
+    <div class="countdown reveal" id="countdown">
+      <div class="unit"><div class="num" id="cd-days">–</div><div class="lbl">Jours</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="num" id="cd-hours">–</div><div class="lbl">Heures</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="num" id="cd-mins">–</div><div class="lbl">Minutes</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="num" id="cd-secs">–</div><div class="lbl">Secondes</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><i class="star"></i></div>
+
+<!-- ================= CARTE ================= -->
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">Comment nous trouver</div>
+    <h2 class="section-title reveal">Le lieu</h2>
+    <!-- Remplacez le nom, l'adresse et le lien Maps par ceux de votre salle -->
+    <p class="venue-address reveal">Ksar El Bahja
+Salle et espace d’événement dans Marrakesh
+40 Zanqat Imilsheel, Marrakesh, Marrakesh-Safi · 2.8 km
+Ouvrir · Ferme à 20:00 · Plus d’heures
++212 661-758057</p>
+    <div class="map-wrap reveal">
+      <i class="star corner tl"></i><i class="star corner tr"></i><i class="star corner bl"></i><i class="star corner br"></i>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps?q=ksar+el+bahja&amp;z=14&amp;t=m&amp;hl=fr&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Carte du lieu"></iframe>
+      </div>
+    </div>
+    <a class="map-link reveal" href="https://www.google.com/maps/search/?api=1&query=Marrakech,Maroc" target="_blank" rel="noopener">Ouvrir dans Google Maps →</a>
+  </div>
+</section>
+
+<!-- ================= RSVP ================= -->
+<section class="rsvp">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:var(--gold);">Confirmez votre présence</div>
+    <h2 class="section-title reveal">RSVP</h2>
+    <p class="reveal">Votre présence est le plus beau des cadeaux. Merci de confirmer avant le 15 Août 2026.</p>
+
+    <!--
+      FORMULAIRE RSVP : cette version affiche juste un message de remerciement,
+      elle ne collecte rien nulle part. Pour recevoir vraiment les réponses,
+      remplacez l'attribut action ci-dessous par un lien Formspree (formspree.io)
+      ou Google Forms, et retirez l'attribut onsubmit.
+    -->
+    <form class="rsvp-form reveal" id="rsvpForm" onsubmit="return handleRsvp(event)">
+      <input type="text" name="nom" placeholder="Votre nom complet" required>
+      
+      <button type="submit" class="rsvp-btn">Confirmer ma présence</button>
+    </form>
+    <div class="rsvp-thanks" id="rsvpThanks">
+   
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-flourish"><span></span><i class="star"></i><span></span></div>
+  <div class="fmono">H &amp; S</div>
+  <div class="fdate">06 · 09 · 2026 — MARRAKECH</div>
+</footer>
+
+<script>
+  // Photo d'introduction : affichée 5 secondes avant le démarrage de la vidéo.
+  const heroIntro = document.getElementById('heroIntro');
+  const heroVideo = document.getElementById('heroVideo');
+
+  // La vidéo reste prête en arrière-plan, mais n'est révélée qu'après 5 secondes.
+  heroVideo.pause();
+  setTimeout(() => {
+    heroIntro.classList.add('hidden');
+    heroVideo.play().catch(() => {});
+  }, 5000);
+
+  // Si la vidéo de fond ne peut pas se charger (aperçu bloquant les ressources
+  // externes, fichier introuvable, etc.), on bascule sur le fond animé de secours.
+  const heroFrame = document.getElementById('heroFrame');
+  let videoStarted = false;
+  heroVideo.addEventListener('playing', () => { videoStarted = true; });
+  heroVideo.addEventListener('error', () => heroFrame.classList.add('video-failed'));
+  setTimeout(() => {
+    if (!videoStarted && heroVideo.readyState === 0) heroFrame.classList.add('video-failed');
+  }, 6000);
+
+  // Musique
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('bgMusic');
+  const iconOn = document.getElementById('iconOn');
+  const iconOff = document.getElementById('iconOff');
+  let playing = false;
+  btn.addEventListener('click', () => {
+    if (!playing) {
+      audio.play().catch(()=>{});
+      playing = true;
+    } else {
+      audio.pause();
+      playing = false;
+    }
+    iconOn.style.display = playing ? 'block' : 'none';
+    iconOff.style.display = playing ? 'none' : 'block';
+    btn.setAttribute('aria-label', playing ? 'Couper la musique' : 'Activer la musique');
+  });
+
+  // Compte à rebours — modifiez la date ci-dessous si besoin
+  const weddingDate = new Date('2026-09-06T20:00:00+02:00');
+  function updateCountdown(){
+    const now = new Date();
+    let diff = weddingDate - now;
+    if (diff < 0) diff = 0;
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Apparition au défilement
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
